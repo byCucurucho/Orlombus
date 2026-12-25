@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Orlombus — Plegado y Distancias Mínimas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="desktop-stage">
+    <div class="app-shell" id="app" role="application" aria-label="Orlombus — app de plegado y distancias mínimas">
+      <!-- Barra superior dinámica -->
+      <header class="topbar" id="topbar"></header>
+
+      <!-- Contenido principal de pantalla -->
+      <main class="screen-body" id="screen-body" tabindex="-1"></main>
+
+      <!-- Barra inferior fija de acción primaria (solo en flujo P2 / P3 / P4 / P5) -->
+      <div class="sticky-footer" id="sticky-footer" hidden></div>
+
+      <!-- Navegación inferior de 3 secciones -->
+      <nav class="tabbar" id="tabbar" aria-label="Navegación principal">
+        <button type="button" class="tab-btn active" data-tab="consultar" aria-current="page">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+          </svg>
+          <span>Consultar</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="guardados">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>Guardados</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="aprender">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          <span>Aprender</span>
+        </button>
+      </nav>
+
+      <!-- Capa de hoja inferior (P6 ¿De dónde sale?, Selector de marco, Ensayo propio) -->
+      <div class="sheet-backdrop" id="sheet-backdrop" hidden>
+        <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+          <div class="sheet-handle" aria-hidden="true"></div>
+          <div class="sheet-header">
+            <h2 id="sheet-title">Detalle</h2>
+            <button type="button" class="icon-btn" id="sheet-close" aria-label="Cerrar panel">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+          <div class="sheet-content" id="sheet-content"></div>
+        </section>
+      </div>
+
+      <!-- Toast de confirmación breve -->
+      <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
